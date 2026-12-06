@@ -12,14 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=19">
-  <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('has-eclipse-intro');
-    }
-  </script>
+  <link rel="stylesheet" href="styles.css?v=20">
   <script defer src="config.js?v=1"></script>
-  <script defer src="main.js?v=19"></script>
+  <script defer src="main.js?v=20"></script>
 
   <script type="application/ld+json">
   {
@@ -51,29 +46,6 @@
   </script>
 </head>
 <body>
-
-<div class="eclipse-intro" id="eclipseIntro" aria-hidden="true">
-  <div class="eclipse-intro-night"></div>
-  <div class="eclipse-intro-stars"></div>
-  <div class="eclipse-intro-dawn"></div>
-
-  <div class="eclipse-intro-stage">
-    <div class="eclipse-celestial">
-      <div class="eclipse-corona"></div>
-      <div class="eclipse-rays"></div>
-      <div class="eclipse-sun"></div>
-      <div class="eclipse-moon"></div>
-      <div class="eclipse-diamond"></div>
-    </div>
-
-    <div class="eclipse-intro-caption">
-      <span class="eclipse-intro-date" data-i18n="intro_date">2 de agosto de 2027 · Sancti Petri</span>
-      <strong class="eclipse-intro-brand">La Casita del Mar</strong>
-    </div>
-  </div>
-
-  <button type="button" class="eclipse-intro-skip" id="skipEclipseIntro" data-i18n="intro_skip">Saltar →</button>
-</div>
 
 <a href="#main-content" class="skip-link" data-i18n="skip_link">Saltar al contenido principal</a>
 
@@ -127,6 +99,16 @@
   </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 </header>
+
+<div class="eclipse-orbit" id="eclipseOrbit" aria-hidden="true">
+  <div class="eclipse-orbit-body" id="eclipseOrbitBody">
+    <span class="orbit-corona" id="eclipseOrbitCorona"></span>
+    <span class="orbit-disc">
+      <span class="orbit-sun"></span>
+      <span class="orbit-moon" id="eclipseOrbitMoon"></span>
+    </span>
+  </div>
+</div>
 
 <main id="main-content">
   <section class="hero" id="inicio">
@@ -467,7 +449,6 @@
 
           <div class="eclipse-actions">
             <a href="https://wa.me/34659399207?text=Hola,%20me%20interesa%20reservar%20La%20Casita%20del%20Mar%20para%20el%20eclipse%20solar%20del%202%20de%20agosto%20de%202027.%20%C2%BFEst%C3%A1%20disponible?" class="btn btn-eclipse wa-eclipse-link" target="_blank" rel="noopener" data-i18n="eclipse_cta">Consultar disponibilidad para agosto 2027</a>
-            <button type="button" class="btn btn-ghost-light" id="replayEclipseIntro" data-i18n="eclipse_replay">Ver animación del eclipse</button>
           </div>
         </div>
       </div>

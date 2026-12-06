@@ -736,59 +736,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const waLinks = document.querySelectorAll('.wa-link');
   const waEclipseLinks = document.querySelectorAll('.wa-eclipse-link');
 
-  const eclipseIntro = document.getElementById('eclipseIntro');
-  const skipEclipseIntro = document.getElementById('skipEclipseIntro');
-  const replayEclipseIntro = document.getElementById('replayEclipseIntro');
+  const eclipseOrbitBody = document.getElementById('eclipseOrbitBody');
+  const eclipseOrbitMoon = document.getElementById('eclipseOrbitMoon');
+  const eclipseOrbitCorona = document.getElementById('eclipseOrbitCorona');
+  const eclipseSection = document.getElementById('eclipse');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let introRevealTimer = 0;
-  let introHideTimer = 0;
-
-  const finishEclipseIntro = (immediate = false) => {
-    if (!eclipseIntro) return;
-    clearTimeout(introRevealTimer);
-    clearTimeout(introHideTimer);
-    document.documentElement.classList.remove('has-eclipse-intro');
-
-    if (immediate) {
-      eclipseIntro.classList.remove('is-playing', 'is-leaving');
-      eclipseIntro.classList.add('is-done');
-      return;
-    }
-
-    eclipseIntro.classList.add('is-leaving');
-    introHideTimer = setTimeout(() => {
-      eclipseIntro.classList.remove('is-playing', 'is-leaving');
-      eclipseIntro.classList.add('is-done');
-    }, 850);
-  };
-
-  const playEclipseIntro = () => {
-    if (!eclipseIntro || prefersReducedMotion) return;
-    clearTimeout(introRevealTimer);
-    clearTimeout(introHideTimer);
-    eclipseIntro.classList.remove('is-leaving', 'is-done', 'is-playing');
-    void eclipseIntro.offsetWidth;
-    document.documentElement.classList.add('has-eclipse-intro');
-    eclipseIntro.classList.add('is-playing');
-    introRevealTimer = setTimeout(() => finishEclipseIntro(false), 2350);
-  };
-
-  if (eclipseIntro) {
-    if (document.documentElement.classList.contains('has-eclipse-intro')) {
-      eclipseIntro.classList.add('is-playing');
-      introRevealTimer = setTimeout(() => finishEclipseIntro(false), 2350);
-    } else {
-      eclipseIntro.classList.add('is-done');
-    }
-  }
-
-  if (skipEclipseIntro) {
-    skipEclipseIntro.addEventListener('click', () => finishEclipseIntro(true));
-  }
-
-  if (replayEclipseIntro) {
-    replayEclipseIntro.addEventListener('click', () => playEclipseIntro());
-  }
 
   const reviewsViewport = document.getElementById('reviewsViewport');
   const reviewsTrack = document.getElementById('reviewsTrack');
@@ -1028,10 +980,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let sliderMetrics = { total: 0, maxScroll: 0, step: 384 };
   let cachedDocHeight = 0;
+  let cachedViewportWidth = window.innerWidth;
+  let cachedOrbitBodySize = 44;
+  let cachedEclipseRatio = 0.58;
   let scrollRaf = 0;
 
   const updateDocHeight = () => {
     cachedDocHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    cachedViewportWidth = window.innerWidth;
+    if (eclipseOrbitBody) {
+      cachedOrbitBodySize = eclipseOrbitBody.offsetWidth || (cachedViewportWidth <= 640 ? 34 : 44);
+    }
+    if (eclipseSection && cachedDocHeight > 0) {
+      const targetY = eclipseSection.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.28;
+      cachedEclipseRatio = Math.min(0.82, Math.max(0.25, targetY / cachedDocHeight));
+    }
   };
 
   const measureReviewsSlider = () => {
@@ -1176,10 +1139,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const renderScrollState = () => {
     const scrollTop = window.scrollY;
     header.classList.toggle('scrolled', scrollTop > 40);
-    if (scrollProgress && cachedDocHeight > 0) {
-      const ratio = Math.min(1, Math.max(0, scrollTop / cachedDocHeight));
+    const ratio = cachedDocHeight > 0 ? Math.min(1, Math.max(0, scrollTop / cachedDocHeight)) : 0;
+
+    if (scrollProgress) {
       scrollProgress.style.transform = `scaleX(${ratio})`;
     }
+
+    if (eclipseOrbitBody && !prefersReducedMotion) {
+      const isCompact = cachedViewportWidth <= 640;
+      const margin = isCompact ? 14 : 24;
+      const spanX = Math.max(0, cachedViewportWidth - cachedOrbitBodySize - margin * 2);
+      const x = margin + ratio * spanX;
+      const arcHeight = isCompact ? 14 : 24;
+      const y = arcHeight - Math.sin(Math.PI * ratio) * arcHeight;
+      eclipseOrbitBody.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+
+      if (eclipseOrbitMoon) {
+        let moonPct;
+        if (ratio <= cachedEclipseRatio) {
+          moonPct = (1 - ratio / cachedEclipseRatio) * 108;
+        } else {
+          moonPct = -((ratio - cachedEclipseRatio) / Math.max(0.01, 1 - cachedEclipseRatio)) * 108;
+        }
+        eclipseOrbitMoon.style.transform = `translate3d(${moonPct.toFixed(2)}%, 0, 0)`;
+
+        if (eclipseOrbitCorona) {
+          const totality = Math.max(0, 1 - Math.abs(moonPct) / 14);
+          eclipseOrbitCorona.style.opacity = totality.toFixed(3);
+          eclipseOrbitCorona.style.transform = `scale(${(0.94 + totality * 0.1).toFixed(3)})`;
+        }
+      }
+    }
+
     scrollRaf = 0;
   };
 
@@ -1658,7 +1649,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      finishEclipseIntro(true);
       closeLightbox();
       toggleMenu(true);
     } else if (lightbox && lightbox.classList.contains('active')) {
