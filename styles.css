@@ -356,7 +356,7 @@ h1 em, h2 em {
 .hero-media {
   position: absolute;
   inset: 0;
-  background: url('imagenes/portada-porche-flores.jpg') no-repeat center 52%/cover;
+  background: url('imagenes/imagen1.jpeg') no-repeat center center/cover;
   transform: scale(1.04);
   animation: hero-drift 22s ease-in-out infinite alternate;
   will-change: transform;
