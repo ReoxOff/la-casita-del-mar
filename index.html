@@ -4,24 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La Casita del Mar | Alquiler Vacacional en Sancti Petri, Chiclana</title>
-  <meta name="description" content="Disfruta de una estancia relajante en Sancti Petri. Alquiler vacacional para 6 personas con piscina privada, jacuzzi, zona de barbacoa y la proximidad de la playa.">
-  <meta name="theme-color" content="#5C6B58">
+  <meta name="description" content="Disfruta de una estancia relajante en Sancti Petri. Alquiler vacacional directo para 6 personas con piscina privada, jacuzzi exterior climatizado, barbacoa y la playa a un paso.">
+  <meta name="theme-color" content="#253027">
   <link rel="canonical" href="https://lacasitadelmar.com">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=14">
   <script defer src="config.js?v=1"></script>
-  <script defer src="main.js?v=10"></script>
+  <script defer src="main.js?v=14"></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "VacationRental",
     "name": "La Casita del Mar",
-    "description": "Alquiler vacacional en Sancti Petri, Chiclana para 6 personas con piscina, jacuzzi y barbacoa.",
+    "description": "Alquiler vacacional en Sancti Petri, Chiclana para 6 personas con piscina privada, jacuzzi exterior climatizado y barbacoa.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Calle Bahía Blanca, 40",
@@ -53,14 +53,21 @@
 
 <header class="site-header" id="siteHeader">
   <div class="header-container">
-    <a href="#inicio" class="logo" aria-label="La Casita del Mar">La Casita del Mar</a>
-    
+    <a href="#inicio" class="logo" aria-label="La Casita del Mar">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">
+        <span class="logo-name">La Casita del Mar</span>
+        <span class="logo-place" data-i18n="logo_place">Sancti Petri · Cádiz</span>
+      </span>
+    </a>
+
     <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
       <ul class="nav-list">
         <li><a href="#inicio" class="nav-link active" data-i18n="nav_home">Inicio</a></li>
-        <li><a href="#caracteristicas" class="nav-link" data-i18n="nav_services">Servicios</a></li>
+        <li><a href="#entorno" class="nav-link" data-i18n="nav_location">Entorno</a></li>
         <li><a href="#experiencia" class="nav-link" data-i18n="nav_interiors">Interiores</a></li>
         <li><a href="#exteriores" class="nav-link" data-i18n="nav_exteriors">Exteriores</a></li>
+        <li><a href="#eclipse" class="nav-link" data-i18n="nav_eclipse">Eclipse 2027</a></li>
         <li><a href="#opiniones" class="nav-link" data-i18n="nav_reviews">Opiniones</a></li>
         <li><a href="#faq" class="nav-link" data-i18n="nav_faq">Info</a></li>
       </ul>
@@ -95,32 +102,57 @@
 
 <main id="main-content">
   <section class="hero" id="inicio">
-    <div class="hero-overlay"></div>
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-content animate-fade">
-      <span class="hero-subtitle" data-i18n="hero_subtitle">Sancti Petri · Chiclana de la Frontera</span>
-      <h1 data-i18n="hero_title">Un refugio natural a un paso del mar</h1>
-      <p data-i18n="hero_desc">Un espacio diseñado para la desconexión. Capacidad para seis personas con piscina privada, jacuzzi y barbacoa en un entorno residencial sereno.</p>
-      <div class="hero-buttons">
-        <a href="https://wa.me/34659399207?text=Hola,%20me%20interesa%20reservar%20La%20Casita%20del%20Mar.%20%C2%BFMe%20puedes%20dar%20informaci%C3%B3n%20sobre%20fechas%20y%20precios?" class="btn btn-primary wa-link" target="_blank" rel="noopener" data-i18n="hero_cta_primary">Consultar disponibilidad</a>
-        <a href="#experiencia" class="btn btn-secondary" data-i18n="hero_cta_secondary">Explorar la casa</a>
+      <div class="hero-kicker-row">
+        <span class="hero-subtitle" data-i18n="hero_subtitle">Sancti Petri · Chiclana de la Frontera</span>
+        <span class="hero-rating-chip" aria-label="4,9 estrellas">
+          <span class="hero-rating-star" aria-hidden="true">★</span>
+          <span>4,9</span>
+          <span class="hero-rating-sep" aria-hidden="true">·</span>
+          <span data-i18n="hero_direct_badge">Alquiler directo</span>
+        </span>
       </div>
+      <h1>
+        <span data-i18n="hero_title_a">Un refugio privado</span>
+        <em data-i18n="hero_title_b">a un paso del mar</em>
+      </h1>
+      <p data-i18n="hero_desc">Casa independiente para hasta 6 personas con piscina privada, jacuzzi exterior climatizado, jardín cerrado y barbacoa en un enclave residencial tranquilo entre pinos.</p>
+      <div class="hero-buttons">
+        <a href="https://wa.me/34659399207?text=Hola,%20me%20interesa%20reservar%20La%20Casita%20del%20Mar.%20%C2%BFMe%20puedes%20dar%20informaci%C3%B3n%20sobre%20fechas%20y%20precios?" class="btn btn-primary btn-hero wa-link" target="_blank" rel="noopener" data-i18n="hero_cta_primary">Consultar disponibilidad</a>
+        <a href="#experiencia" class="btn btn-secondary btn-hero" data-i18n="hero_cta_secondary">Explorar la casa</a>
+      </div>
+      <a href="#eclipse" class="hero-eclipse-callout">
+        <span class="hero-eclipse-orb" aria-hidden="true"></span>
+        <span class="hero-eclipse-copy">
+          <strong data-i18n="hero_eclipse_title">Eclipse Solar Total · 2 de agosto de 2027</strong>
+          <span data-i18n="hero_eclipse_sub">Visible al 100 % desde Sancti Petri (~3 min 34 s de totalidad) · Ver detalles →</span>
+        </span>
+      </a>
     </div>
   </section>
 
   <section class="features" id="caracteristicas" aria-label="Características principales">
     <div class="features-grid">
       <article class="feature-card animate-fade">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <div class="feature-card-top">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <span class="feature-index" aria-hidden="true">01</span>
         </div>
         <span class="feature-meta" data-i18n="feat1_meta">Capacidad · 6 Plazas</span>
         <h3 data-i18n="feat1_title">Espacio para todos</h3>
-        <p data-i18n="feat1_desc">Tres dormitorios completamente equipados para alojar cómodamente hasta 6 personas, ideales para estancias familiares o de descanso.</p>
+        <p data-i18n="feat1_desc">Tres dormitorios completamente equipados para alojar cómodamente hasta 6 personas, ideales para familias o grupos tranquilos.</p>
       </article>
 
       <article class="feature-card animate-fade">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"></path><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path><path d="m4 8 16-4"></path><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"></path></svg>
+        <div class="feature-card-top">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"></path><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path><path d="m4 8 16-4"></path><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"></path></svg>
+          </div>
+          <span class="feature-index" aria-hidden="true">02</span>
         </div>
         <span class="feature-meta" data-i18n="feat2_meta">Bienestar Privado</span>
         <h3 data-i18n="feat2_title">Agua y calma</h3>
@@ -128,12 +160,15 @@
       </article>
 
       <article class="feature-card animate-fade">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <div class="feature-card-top">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <span class="feature-index" aria-hidden="true">03</span>
         </div>
         <span class="feature-meta" data-i18n="feat3_meta">Ubicación Privilegiada</span>
         <h3 data-i18n="feat3_title">La costa andaluza</h3>
-        <p data-i18n="feat3_desc">Situada estratégicamente para disfrutar del entorno de Sancti Petri, sus playas de arena fina y los atardeceres de Cádiz.</p>
+        <p data-i18n="feat3_desc">Situada en el Poblado de Sancti Petri para disfrutar de sus playas de arena fina, el puerto deportivo y los atardeceres de Cádiz.</p>
       </article>
     </div>
 
@@ -144,21 +179,95 @@
       <div class="amenity-pill"><span>✓</span> <span data-i18n="pill_kitchen">Cocina completa</span></div>
       <div class="amenity-pill"><span>✓</span> <span data-i18n="pill_porch">Porche chill-out</span></div>
       <div class="amenity-pill"><span>✓</span> <span data-i18n="pill_family">Ideal para familias</span></div>
+      <div class="amenity-pill"><span>✓</span> <span data-i18n="pill_direct">Sin comisiones</span></div>
     </div>
   </section>
 
-  <section class="section-padding" id="experiencia">
+  <section class="section-padding destination-section" id="entorno">
+    <div class="container">
+      <div class="destination-grid">
+        <div class="destination-visual animate-fade">
+          <div class="destination-frame">
+            <img src="imagenes/hero-panoramica.jpg" alt="Vistas al océano Atlántico y al Castillo de Sancti Petri desde la costa" data-i18n-alt="dest_img_alt" width="1000" height="667" loading="lazy">
+          </div>
+          <div class="destination-floating-card">
+            <span class="dest-card-kicker" data-i18n="dest_card_kicker">Costa de la Luz · Cádiz</span>
+            <strong data-i18n="dest_card_title">Poblado de Sancti Petri</strong>
+            <span data-i18n="dest_card_sub">Playa, pinares y calma residencial sin masificaciones</span>
+          </div>
+        </div>
+
+        <div class="destination-content animate-fade">
+          <span class="section-tag" data-i18n="dest_tag">El Enclave</span>
+          <h2>
+            <span data-i18n="dest_title_a">Mañanas de mar,</span>
+            <em data-i18n="dest_title_b">tardes de piscina</em>
+          </h2>
+          <p class="destination-lead" data-i18n="dest_lead">La Casita del Mar combina la libertad de una vivienda completa de planta baja con la paz de una parcela cerrada solo para vosotros.</p>
+
+          <ul class="destination-list">
+            <li>
+              <span class="dest-bullet" aria-hidden="true"></span>
+              <div>
+                <strong data-i18n="dest_pt1_title">A un paso de la playa y el puerto</strong>
+                <p data-i18n="dest_pt1_desc">Paseos junto al mar, chiringuitos y restaurantes de pescado fresco en Sancti Petri, y la playa de La Barrosa a pocos minutos en coche.</p>
+              </div>
+            </li>
+            <li>
+              <span class="dest-bullet" aria-hidden="true"></span>
+              <div>
+                <strong data-i18n="dest_pt2_title">Intimidad total en toda la parcela</strong>
+                <p data-i18n="dest_pt2_desc">No se comparte con nadie: jardín de césped cerrado, piscina, jacuzzi, barbacoa y porche cubierto de uso exclusivo.</p>
+              </div>
+            </li>
+            <li>
+              <span class="dest-bullet" aria-hidden="true"></span>
+              <div>
+                <strong data-i18n="dest_pt3_title">Trato directo con el propietario</strong>
+                <p data-i18n="dest_pt3_desc">Reserva sin intermediarios ni comisiones de plataformas, con atención cercana por WhatsApp o teléfono desde el primer momento.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="destination-specs">
+            <div class="spec-item">
+              <span class="spec-value">6</span>
+              <span class="spec-label" data-i18n="spec_guests">Huéspedes máx.</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value">3</span>
+              <span class="spec-label" data-i18n="spec_beds">Dormitorios</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value">100%</span>
+              <span class="spec-label" data-i18n="spec_private">Uso privado</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value">0 €</span>
+              <span class="spec-label" data-i18n="spec_fees">Comisiones</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-alt" id="experiencia">
     <div class="container">
       <header class="section-header animate-fade">
         <span class="section-tag" data-i18n="int_tag">El Interior</span>
-        <h2 data-i18n="int_title">Interiores para el descanso</h2>
-        <p data-i18n="int_desc">Ambientes acogedores y luminosos, pensados para ofrecer el máximo confort durante toda tu estancia.</p>
+        <h2>
+          <span data-i18n="int_title_a">Interiores pensados</span>
+          <em data-i18n="int_title_b">para el descanso</em>
+        </h2>
+        <p data-i18n="int_desc">Ambientes acogedores, frescos y luminosos, entregados con ropa de cama y de baño para que solo tengáis que disfrutar.</p>
       </header>
-      
+
       <div class="experience-grid">
         <article class="grid-item animate-fade">
           <div class="media-container">
             <img src="imagenes/dormitorio-principal.jpg" alt="Dormitorio principal con cama de matrimonio" data-i18n-alt="int1_title" width="600" height="400" loading="lazy">
+            <span class="card-pill" data-i18n="int1_tag">Cama doble</span>
           </div>
           <div class="item-content">
             <h3 data-i18n="int1_title">Dormitorio principal</h3>
@@ -169,6 +278,7 @@
         <article class="grid-item animate-fade">
           <div class="media-container">
             <img src="imagenes/dormitorio-secundario.jpg" alt="Dormitorio secundario con dos camas individuales" data-i18n-alt="int2_title" width="600" height="400" loading="lazy">
+            <span class="card-pill" data-i18n="int2_tag">2 camas individuales</span>
           </div>
           <div class="item-content">
             <h3 data-i18n="int2_title">Habitación doble lateral</h3>
@@ -179,6 +289,7 @@
         <article class="grid-item animate-fade">
           <div class="media-container">
             <img src="imagenes/dormitorio-secundario2.jpg" alt="Tercer dormitorio con camas individuales" data-i18n-alt="int3_title" width="600" height="400" loading="lazy">
+            <span class="card-pill" data-i18n="int3_tag">Luz natural</span>
           </div>
           <div class="item-content">
             <h3 data-i18n="int3_title">Habitación doble junior</h3>
@@ -189,16 +300,18 @@
         <article class="grid-item animate-fade">
           <div class="media-container">
             <img src="imagenes/salon.jpeg" alt="Comedor interior integrado" data-i18n-alt="int4_title" width="600" height="400" loading="lazy">
+            <span class="card-pill" data-i18n="int4_tag">Salón-comedor</span>
           </div>
           <div class="item-content">
             <h3 data-i18n="int4_title">Estancia de estar</h3>
-            <p data-i18n="int4_desc">Mobiliario confortable de tonos vivos diseñado para compartir sobremesas agradables.</p>
+            <p data-i18n="int4_desc">Mobiliario confortable de tonos cálidos diseñado para compartir sobremesas agradables.</p>
           </div>
         </article>
 
         <article class="grid-item animate-fade">
           <div class="media-container">
             <img src="imagenes/cocina-completa.jpg" alt="Cocina moderna equipada" data-i18n-alt="int5_title" width="600" height="400" loading="lazy">
+            <span class="card-pill" data-i18n="int5_tag">Menaje completo</span>
           </div>
           <div class="item-content">
             <h3 data-i18n="int5_title">Cocina equipada</h3>
@@ -209,6 +322,7 @@
         <article class="grid-item animate-fade">
           <div class="media-container">
             <img src="imagenes/bano-completo.jpg" alt="Baño reformado con ducha" data-i18n-alt="int6_title" width="600" height="400" loading="lazy">
+            <span class="card-pill" data-i18n="int6_tag">Reformado</span>
           </div>
           <div class="item-content">
             <h3 data-i18n="int6_title">Cuarto de baño</h3>
@@ -219,17 +333,20 @@
     </div>
   </section>
 
-  <section class="section-padding bg-alt" id="exteriores">
+  <section class="section-padding" id="exteriores">
     <div class="container">
       <header class="section-header animate-fade">
         <span class="section-tag" data-i18n="ext_tag">Al Aire Libre</span>
-        <h2 data-i18n="ext_title">Un exterior privado para disfrutar</h2>
-        <p data-i18n="ext_desc">El jardín y las zonas al aire libre están diseñadas para exprimir el clima mediterráneo de la costa gaditana. Haz clic en cualquier imagen para ampliarla.</p>
+        <h2>
+          <span data-i18n="ext_title_a">El verdadero protagonista:</span>
+          <em data-i18n="ext_title_b">su jardín privado</em>
+        </h2>
+        <p data-i18n="ext_desc">El jardín y las zonas al aire libre están pensados para exprimir el clima de la costa gaditana. Haz clic en cualquier fotografía para ampliarla.</p>
       </header>
-      
-      <div class="gallery-grid">
-        <figure class="gallery-card animate-fade" tabindex="0" role="button">
-          <img src="imagenes/nuevas2.jpeg" alt="Piscina privada al atardecer" data-i18n-alt="ext_cap10" width="800" height="500" loading="lazy">
+
+      <div class="gallery-grid gallery-mosaic">
+        <figure class="gallery-card gallery-card--featured animate-fade" tabindex="0" role="button">
+          <img src="imagenes/nuevas2.jpeg" alt="Piscina privada al atardecer" data-i18n-alt="ext_cap10" width="1000" height="600" loading="lazy">
           <figcaption class="gallery-caption" data-i18n="ext_cap10">Piscina al atardecer</figcaption>
         </figure>
         <figure class="gallery-card animate-fade" tabindex="0" role="button">
@@ -239,6 +356,14 @@
         <figure class="gallery-card animate-fade" tabindex="0" role="button">
           <img src="imagenes/jacuzzi-burbujas.jpg" alt="Jacuzzi exterior" data-i18n-alt="ext_cap2" width="800" height="500" loading="lazy">
           <figcaption class="gallery-caption" data-i18n="ext_cap2">Jacuzzi exterior</figcaption>
+        </figure>
+        <figure class="gallery-card animate-fade" tabindex="0" role="button">
+          <img src="imagenes/exteriormesa.jpeg" alt="Porche cubierto y mesa exterior" data-i18n-alt="ext_cap7" width="800" height="500" loading="lazy">
+          <figcaption class="gallery-caption" data-i18n="ext_cap7">Porche cubierto</figcaption>
+        </figure>
+        <figure class="gallery-card animate-fade" tabindex="0" role="button">
+          <img src="imagenes/terraza-vistas.jpg" alt="Jardín privado bajo los pinos" data-i18n-alt="ext_cap5" width="800" height="500" loading="lazy">
+          <figcaption class="gallery-caption" data-i18n="ext_cap5">Jardín privado</figcaption>
         </figure>
         <figure class="gallery-card animate-fade" tabindex="0" role="button">
           <img src="imagenes/nuevas1.jpeg" alt="Zona de barbacoa y jardín" data-i18n-alt="ext_cap3" width="800" height="500" loading="lazy">
@@ -268,12 +393,60 @@
     </div>
   </section>
 
+  <section class="section-padding eclipse-section" id="eclipse">
+    <div class="container">
+      <div class="eclipse-grid">
+        <figure class="eclipse-visual animate-fade">
+          <img src="imagenes/eclipse-solar-2027.jpg" alt="Eclipse solar total sobre la costa de Sancti Petri en Chiclana de la Frontera" data-i18n-alt="eclipse_img_alt" width="1280" height="720" loading="lazy">
+          <figcaption class="eclipse-badge">
+            <span class="eclipse-badge-dot" aria-hidden="true"></span>
+            <span data-i18n="eclipse_img_caption">2 de agosto de 2027 · Totalidad sobre Sancti Petri</span>
+          </figcaption>
+        </figure>
+
+        <div class="eclipse-content animate-fade">
+          <span class="section-tag eclipse-tag" data-i18n="eclipse_tag">Evento Astronómico · Cádiz 2027</span>
+          <h2>
+            <span data-i18n="eclipse_title_a">Eclipse solar total</span>
+            <em data-i18n="eclipse_title_b">el 2 de agosto de 2027</em>
+          </h2>
+          <p class="eclipse-lead" data-i18n="eclipse_lead">Sancti Petri y toda la costa de Chiclana estarán dentro de la franja de totalidad de uno de los eclipses solares más largos y espectaculares del siglo.</p>
+          <p class="eclipse-desc" data-i18n="eclipse_desc">En plena mañana de verano, la Luna cubrirá por completo el Sol durante más de tres minutos y medio, convirtiendo el día en crepúsculo frente al Atlántico. Desde el jardín privado de La Casita del Mar, la terraza de la piscina o dando un paseo hasta la playa de Sancti Petri, podrás vivirlo con total calma y cielo despejado.</p>
+
+          <div class="eclipse-stats">
+            <div class="eclipse-stat">
+              <span class="eclipse-stat-value">09:41 – 11:59 h</span>
+              <span class="eclipse-stat-label" data-i18n="eclipse_stat1_label">Horario completo (CEST)</span>
+            </div>
+            <div class="eclipse-stat">
+              <span class="eclipse-stat-value">10:45 – 10:48 h</span>
+              <span class="eclipse-stat-label" data-i18n="eclipse_stat2_label">Fase de totalidad (~3 min 34 s)</span>
+            </div>
+            <div class="eclipse-stat">
+              <span class="eclipse-stat-value" data-i18n="eclipse_stat3_value">100 % Total</span>
+              <span class="eclipse-stat-label" data-i18n="eclipse_stat3_label">Visible desde nuestra zona</span>
+            </div>
+          </div>
+
+          <p class="eclipse-note" data-i18n="eclipse_note">Importante: utiliza gafas homologadas (ISO 12312-2) durante las fases parciales; solo durante los minutos de totalidad absoluta puede observarse a simple vista.</p>
+
+          <div class="eclipse-actions">
+            <a href="https://wa.me/34659399207?text=Hola,%20me%20interesa%20reservar%20La%20Casita%20del%20Mar%20para%20el%20eclipse%20solar%20del%202%20de%20agosto%20de%202027.%20%C2%BFEst%C3%A1%20disponible?" class="btn btn-eclipse wa-eclipse-link" target="_blank" rel="noopener" data-i18n="eclipse_cta">Consultar disponibilidad para agosto 2027</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section-padding reviews-section" id="opiniones">
     <div class="container">
       <div class="reviews-top animate-fade">
         <header class="reviews-heading">
           <span class="section-tag" data-i18n="rev_tag">Testimonios</span>
-          <h2 data-i18n="rev_title">Experiencias de nuestros huéspedes</h2>
+          <h2>
+            <span data-i18n="rev_title_a">Experiencias de</span>
+            <em data-i18n="rev_title_b">nuestros huéspedes</em>
+          </h2>
           <p data-i18n="rev_desc">Opiniones reales de familias y grupos de distintos países que han disfrutado de sus vacaciones con nosotros.</p>
         </header>
 
@@ -436,7 +609,10 @@
     <div class="container faq-container">
       <header class="section-header animate-fade">
         <span class="section-tag" data-i18n="faq_tag">Información Práctica</span>
-        <h2 data-i18n="faq_title">Preguntas frecuentes</h2>
+        <h2>
+          <span data-i18n="faq_title_a">Preguntas</span>
+          <em data-i18n="faq_title_b">frecuentes</em>
+        </h2>
         <p data-i18n="faq_desc">Todo lo que necesitas saber para planificar tu estancia con total tranquilidad.</p>
       </header>
 
@@ -461,10 +637,27 @@
             <p data-i18n="faq3_a">La vivienda dispone de menaje completo de cocina, electrodomésticos, ropa de cama y baño, además de zonas amplias de comedor tanto en el interior como en el exterior.</p>
           </div>
         </details>
+
+        <details class="faq-item">
+          <summary class="faq-question" data-i18n="faq4_q">¿Cómo es la zona y a qué distancia está la playa?</summary>
+          <div class="faq-answer">
+            <p data-i18n="faq4_a">Estamos en el Poblado de Sancti Petri (Calle Bahía Blanca, 40), un núcleo residencial tranquilo sin ruido de ocio nocturno, a un paso de la playa y el puerto de Sancti Petri y muy cerca en coche de La Barrosa y Chiclana.</p>
+          </div>
+        </details>
       </div>
 
-      <div class="cta-container animate-fade">
-        <a href="https://wa.me/34659399207?text=Hola,%20me%20interesa%20reservar%20La%20Casita%20del%20Mar.%20%C2%BFMe%20puedes%20dar%20informaci%C3%B3n%20sobre%20fechas%20y%20precios?" class="btn btn-lg btn-primary wa-link" target="_blank" rel="noopener" data-i18n="cta_btn">Consultar disponibilidad y tarifas</a>
+      <div class="booking-cta-card animate-fade">
+        <div class="booking-cta-copy">
+          <span class="booking-cta-tag" data-i18n="cta_tag">Reserva Directa</span>
+          <h3 data-i18n="cta_title">¿Buscas fechas en Sancti Petri?</h3>
+          <p data-i18n="cta_desc">Escríbenos o llámanos directamente para consultar disponibilidad, tarifas por temporada o reservar para el verano y el eclipse de 2027.</p>
+        </div>
+        <div class="booking-cta-actions">
+          <a href="https://wa.me/34659399207?text=Hola,%20me%20interesa%20reservar%20La%20Casita%20del%20Mar.%20%C2%BFMe%20puedes%20dar%20informaci%C3%B3n%20sobre%20fechas%20y%20precios?" class="btn btn-lg btn-eclipse wa-link" target="_blank" rel="noopener" data-i18n="cta_btn">Consultar disponibilidad y tarifas</a>
+          <a href="tel:+34659399207" class="btn btn-lg btn-ghost-light">
+            <span data-i18n="cta_call">Llamar:</span> +34 659 39 92 07
+          </a>
+        </div>
         <span class="cta-helper" data-i18n="cta_helper">Trato directo con el propietario · Sin comisiones de gestión</span>
       </div>
     </div>
@@ -476,6 +669,16 @@
     <div class="footer-brand">
       <h2>La Casita del Mar</h2>
       <p data-i18n="footer_desc">Tu estancia vacacional directa y sin intermediarios en la costa de la provincia de Cádiz.</p>
+    </div>
+    <div class="footer-nav">
+      <h3 data-i18n="footer_nav_title">Explorar</h3>
+      <ul>
+        <li><a href="#entorno" data-i18n="nav_location">Entorno</a></li>
+        <li><a href="#experiencia" data-i18n="nav_interiors">Interiores</a></li>
+        <li><a href="#exteriores" data-i18n="nav_exteriors">Exteriores</a></li>
+        <li><a href="#eclipse" data-i18n="nav_eclipse">Eclipse 2027</a></li>
+        <li><a href="#opiniones" data-i18n="nav_reviews">Opiniones</a></li>
+      </ul>
     </div>
     <div class="footer-info">
       <h3 data-i18n="footer_contact_title">Ubicación y contacto</h3>
