@@ -111,31 +111,31 @@
               <circle cx="50" cy="50" r="50" />
             </clipPath>
             <radialGradient id="sunPhotosphereBase" cx="42%" cy="38%" r="58%">
-              <stop offset="0%" stop-color="#FFE680" />
-              <stop offset="32%" stop-color="#FF9B1A" />
-              <stop offset="68%" stop-color="#DE4300" />
-              <stop offset="92%" stop-color="#961A00" />
-              <stop offset="100%" stop-color="#6B0E00" />
+              <stop offset="0%" stop-color="#FFF6B8" />
+              <stop offset="35%" stop-color="#FFD65C" />
+              <stop offset="70%" stop-color="#F2A324" />
+              <stop offset="92%" stop-color="#CC6808" />
+              <stop offset="100%" stop-color="#9E4404" />
             </radialGradient>
             <radialGradient id="sunLimbFinish" cx="38%" cy="36%" r="58%">
-              <stop offset="0%" stop-color="#FFF7C8" stop-opacity="0.16" />
-              <stop offset="56%" stop-color="#FF6A00" stop-opacity="0" />
-              <stop offset="86%" stop-color="#5C0A00" stop-opacity="0.46" />
-              <stop offset="100%" stop-color="#330400" stop-opacity="0.72" />
+              <stop offset="0%" stop-color="#FFFBE0" stop-opacity="0.22" />
+              <stop offset="55%" stop-color="#FFCA45" stop-opacity="0" />
+              <stop offset="85%" stop-color="#B85A06" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#7A3200" stop-opacity="0.56" />
             </radialGradient>
             <filter id="sunPlasmaGranules" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
               <feTurbulence type="fractalNoise" baseFrequency="0.19" numOctaves="5" seed="14" result="turb" />
               <feColorMatrix type="matrix" in="turb" result="gray" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" />
               <feComponentTransfer in="gray" result="plasma">
-                <feFuncR type="table" tableValues="0.22 0.46 0.84 1.00 1.00 1.00" />
-                <feFuncG type="table" tableValues="0.02 0.08 0.25 0.54 0.84 0.96" />
-                <feFuncB type="table" tableValues="0.00 0.00 0.01 0.06 0.22 0.58" />
+                <feFuncR type="table" tableValues="0.48 0.72 0.92 1.00 1.00 1.00" />
+                <feFuncG type="table" tableValues="0.18 0.36 0.58 0.76 0.90 0.98" />
+                <feFuncB type="table" tableValues="0.00 0.02 0.06 0.16 0.36 0.68" />
               </feComponentTransfer>
             </filter>
             <radialGradient id="sunConvectionCloud" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFF5B8" stop-opacity="0.72" />
-              <stop offset="48%" stop-color="#FFB833" stop-opacity="0.34" />
-              <stop offset="100%" stop-color="#FF6A00" stop-opacity="0" />
+              <stop offset="0%" stop-color="#FFFBE0" stop-opacity="0.68" />
+              <stop offset="48%" stop-color="#FFE073" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#FFAE2E" stop-opacity="0" />
             </radialGradient>
             <filter id="sunFilamentWarp" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
               <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="5" result="filNoise" />
@@ -145,12 +145,12 @@
           </defs>
           <g clip-path="url(#sunDiscClip)">
             <circle cx="50" cy="50" r="50" fill="url(#sunPhotosphereBase)" />
-            <rect x="0" y="0" width="100" height="100" filter="url(#sunPlasmaGranules)" opacity="0.76" style="mix-blend-mode: hard-light;" />
+            <rect x="0" y="0" width="100" height="100" filter="url(#sunPlasmaGranules)" opacity="0.62" style="mix-blend-mode: hard-light;" />
             <g filter="url(#sunFilamentWarp)">
               <circle cx="33" cy="60" r="14" fill="url(#sunConvectionCloud)" />
               <circle cx="67" cy="34" r="12" fill="url(#sunConvectionCloud)" opacity="0.88" />
-              <path d="M24 58 Q38 48 56 56" fill="none" stroke="#FFD666" stroke-width="2.4" stroke-linecap="round" opacity="0.46" />
-              <path d="M52 34 Q66 40 77 52" fill="none" stroke="#FFAE38" stroke-width="2.2" stroke-linecap="round" opacity="0.42" />
+              <path d="M24 58 Q38 48 56 56" fill="none" stroke="#FFE680" stroke-width="2.4" stroke-linecap="round" opacity="0.44" />
+              <path d="M52 34 Q66 40 77 52" fill="none" stroke="#FFBD4A" stroke-width="2.2" stroke-linecap="round" opacity="0.4" />
             </g>
             <circle cx="50" cy="50" r="50" fill="url(#sunLimbFinish)" />
           </g>
