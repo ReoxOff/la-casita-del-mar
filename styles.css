@@ -1123,6 +1123,12 @@ h1 em, h2 em {
   margin-bottom: 28px;
 }
 
+.eclipse-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .btn-eclipse {
   background-color: #F4BE5E;
   color: #133A46;
@@ -1133,6 +1139,364 @@ h1 em, h2 em {
   background-color: #FFCC73;
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(244, 190, 94, 0.34);
+}
+
+/* Intro cinematográfica Eclipse -> Amanecer en Sancti Petri */
+.has-eclipse-intro body {
+  overflow: hidden;
+}
+
+.eclipse-intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  overflow: hidden;
+  place-items: center;
+  opacity: 1;
+  transition: opacity 0.85s var(--ease-expo);
+}
+
+.has-eclipse-intro .eclipse-intro,
+.eclipse-intro.is-playing {
+  display: grid;
+}
+
+.eclipse-intro.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eclipse-intro.is-done {
+  display: none;
+}
+
+.eclipse-intro-night,
+.eclipse-intro-stars,
+.eclipse-intro-dawn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.eclipse-intro-night {
+  background: radial-gradient(circle at 50% 45%, #123647 0%, #091D27 48%, #040E14 100%);
+  animation: intro-night-fade 2.8s var(--ease-expo) forwards;
+}
+
+.eclipse-intro-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 248, 225, 0.85), transparent),
+    radial-gradient(1px 1px at 28% 74%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 39% 16%, rgba(255, 242, 200, 0.8), transparent),
+    radial-gradient(1px 1px at 66% 19%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 78% 34%, rgba(255, 248, 225, 0.8), transparent),
+    radial-gradient(1px 1px at 84% 72%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.2px 1.2px at 19% 56%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 72% 82%, rgba(255, 242, 200, 0.7), transparent),
+    radial-gradient(1px 1px at 54% 84%, rgba(255, 255, 255, 0.55), transparent);
+  animation: intro-stars-fade 2.4s ease-out forwards;
+}
+
+.eclipse-intro-dawn {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 251, 232, 0.98) 0%,
+    rgba(255, 230, 170, 0.78) 24%,
+    rgba(46, 139, 152, 0.34) 52%,
+    rgba(251, 249, 244, 0.92) 82%
+  );
+  opacity: 0;
+  transform: scale(0.35);
+  animation: intro-dawn-bloom 2.8s var(--ease-expo) forwards;
+}
+
+.eclipse-intro-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 24px;
+  transform: translateY(-2vh);
+}
+
+.eclipse-celestial {
+  position: relative;
+  width: clamp(148px, 22vw, 210px);
+  height: clamp(148px, 22vw, 210px);
+  display: grid;
+  place-items: center;
+}
+
+.eclipse-corona {
+  position: absolute;
+  inset: -44%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 210, 0.78) 22%,
+    rgba(244, 190, 94, 0.36) 42%,
+    rgba(130, 198, 210, 0.14) 62%,
+    transparent 74%
+  );
+  filter: blur(10px);
+  animation: intro-corona-pulse 2.8s ease-in-out forwards;
+}
+
+.eclipse-rays {
+  position: absolute;
+  inset: -58%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 246, 214, 0.18) 0deg 4deg,
+    transparent 4deg 18deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 24%, #000 38%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 24%, #000 38%, transparent 72%);
+  filter: blur(2px);
+  animation: intro-rays-spin 2.8s linear forwards;
+}
+
+.eclipse-sun {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #FFFFFF 0%, #FFF6D6 38%, #F4BE5E 76%, #E59B34 100%);
+  box-shadow:
+    0 0 28px rgba(255, 244, 206, 0.85),
+    0 0 76px rgba(244, 190, 94, 0.55);
+  animation: intro-sun-radiance 2.8s var(--ease-expo) forwards;
+}
+
+.eclipse-moon {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 42%, #0B202B 0%, #050F15 72%, #02080C 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 236, 184, 0.35),
+    0 0 18px rgba(4, 12, 18, 0.9);
+  animation: intro-moon-reveal 2.8s var(--ease-expo) forwards;
+}
+
+.eclipse-diamond {
+  position: absolute;
+  top: 52%;
+  right: -8%;
+  width: 38px;
+  height: 38px;
+  transform: translate(0, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #FFFFFF 0%, rgba(255, 241, 190, 0.9) 28%, transparent 70%);
+  animation: intro-diamond-flash 2.8s ease-out forwards;
+}
+
+.eclipse-diamond::before,
+.eclipse-diamond::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(18deg);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 252, 235, 0.95) 50%, transparent 100%);
+}
+
+.eclipse-diamond::before {
+  width: 110px;
+  height: 2.5px;
+}
+
+.eclipse-diamond::after {
+  width: 2.5px;
+  height: 110px;
+}
+
+.eclipse-intro-caption {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: intro-caption-flow 2.8s var(--ease-expo) forwards;
+}
+
+.eclipse-intro-date {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: #FFE3A8;
+}
+
+.eclipse-intro-brand {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+  font-weight: 500;
+  color: var(--clr-surface);
+  letter-spacing: -0.01em;
+}
+
+.eclipse-intro-skip {
+  position: absolute;
+  right: 26px;
+  bottom: 24px;
+  z-index: 5;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--clr-surface);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.eclipse-intro-skip:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+@keyframes intro-moon-reveal {
+  0%, 16% {
+    transform: translate3d(0, 0, 0) scale(1.015);
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(-64%, -22%, 0) scale(0.97);
+    opacity: 0.92;
+  }
+  84%, 100% {
+    transform: translate3d(-128%, -44%, 0) scale(0.88);
+    opacity: 0;
+  }
+}
+
+@keyframes intro-diamond-flash {
+  0%, 18% {
+    opacity: 0;
+    transform: translate(0, -50%) scale(0.2);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(0, -50%) scale(1.35);
+  }
+  44% {
+    opacity: 0.85;
+    transform: translate(0, -50%) scale(0.95);
+  }
+  60%, 100% {
+    opacity: 0;
+    transform: translate(0, -50%) scale(0.3);
+  }
+}
+
+@keyframes intro-corona-pulse {
+  0% {
+    opacity: 0.82;
+    transform: scale(0.95);
+  }
+  26% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  70% {
+    opacity: 0.88;
+    transform: scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes intro-rays-spin {
+  0% {
+    opacity: 0.72;
+    transform: rotate(0deg) scale(0.95);
+  }
+  50% {
+    opacity: 0.55;
+    transform: rotate(22deg) scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(45deg) scale(1.65);
+  }
+}
+
+@keyframes intro-sun-radiance {
+  0%, 20% {
+    transform: scale(0.98);
+    box-shadow: 0 0 24px rgba(255, 244, 206, 0.78), 0 0 60px rgba(244, 190, 94, 0.45);
+  }
+  65% {
+    transform: scale(1.06);
+    box-shadow: 0 0 65px rgba(255, 250, 224, 1), 0 0 150px rgba(244, 190, 94, 0.88);
+  }
+  100% {
+    transform: scale(1.24);
+    box-shadow: 0 0 120px rgba(255, 250, 224, 1), 0 0 240px rgba(244, 190, 94, 0.9);
+  }
+}
+
+@keyframes intro-night-fade {
+  0%, 42% {
+    opacity: 1;
+  }
+  92%, 100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes intro-stars-fade {
+  0% {
+    opacity: 0.85;
+  }
+  38% {
+    opacity: 0.9;
+  }
+  75%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-dawn-bloom {
+  0%, 24% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  64% {
+    opacity: 0.94;
+    transform: scale(1.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(2.85);
+  }
+}
+
+@keyframes intro-caption-flow {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  18%, 62% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 .reviews-section {
@@ -2196,6 +2560,14 @@ h1 em, h2 em {
     filter: none;
     transition: none;
     animation: none;
+  }
+
+  .eclipse-intro {
+    display: none !important;
+  }
+
+  .has-eclipse-intro body {
+    overflow: auto;
   }
 }
 

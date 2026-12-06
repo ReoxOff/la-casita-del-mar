@@ -107,6 +107,9 @@ const translations = {
     eclipse_stat3_label: "Visible desde nuestra zona",
     eclipse_note: "Importante: utiliza gafas homologadas (ISO 12312-2) durante las fases parciales; solo durante los minutos de totalidad absoluta puede observarse a simple vista.",
     eclipse_cta: "Consultar disponibilidad para agosto 2027",
+    eclipse_replay: "Ver animación del eclipse",
+    intro_date: "2 de agosto de 2027 · Sancti Petri",
+    intro_skip: "Saltar →",
     wa_eclipse_message: "Hola, me interesa reservar La Casita del Mar para el eclipse solar del 2 de agosto de 2027. ¿Está disponible?",
     rev_tag: "Testimonios",
     rev_title_a: "Experiencias de",
@@ -285,6 +288,9 @@ const translations = {
     eclipse_stat3_label: "Visible right from our area",
     eclipse_note: "Safety note: always wear certified ISO 12312-2 eclipse glasses during partial phases; naked-eye viewing is only safe during the minutes of total darkness.",
     eclipse_cta: "Check availability for August 2027",
+    eclipse_replay: "Watch eclipse animation",
+    intro_date: "August 2, 2027 · Sancti Petri",
+    intro_skip: "Skip →",
     wa_eclipse_message: "Hello, I am interested in booking La Casita del Mar for the August 2, 2027 solar eclipse. Is it available?",
     rev_tag: "Testimonials",
     rev_title_a: "Experiences from",
@@ -463,6 +469,9 @@ const translations = {
     eclipse_stat3_label: "Direkt vor Ort sichtbar",
     eclipse_note: "Wichtiger Hinweis: Tragen Sie während der partiellen Phasen unbedingt eine zertifizierte Sonnenfinsternisbrille (ISO 12312-2); nur während der absoluten Totalität ist der Blick mit bloßem Auge sicher.",
     eclipse_cta: "Verfügbarkeit für August 2027 anfragen",
+    eclipse_replay: "Finsternis-Animation ansehen",
+    intro_date: "2. August 2027 · Sancti Petri",
+    intro_skip: "Überspringen →",
     wa_eclipse_message: "Hallo, ich interessiere mich für La Casita del Mar zur Sonnenfinsternis am 2. August 2027. Ist das Haus noch verfügbar?",
     rev_tag: "Erfahrungen",
     rev_title_a: "Das sagen",
@@ -641,6 +650,9 @@ const translations = {
     eclipse_stat3_label: "Visible depuis notre quartier",
     eclipse_note: "Sécurité : portez des lunettes certifiées (ISO 12312-2) durant les phases partielles ; l'observation à l'œil nu n'est sûre que pendant la totalité.",
     eclipse_cta: "Vérifier les disponibilités pour août 2027",
+    eclipse_replay: "Voir l'animation de l'éclipse",
+    intro_date: "2 août 2027 · Sancti Petri",
+    intro_skip: "Passer →",
     wa_eclipse_message: "Bonjour, je souhaiterais réserver La Casita del Mar pour l'éclipse solaire du 2 août 2027. Est-elle disponible ?",
     rev_tag: "Témoignages",
     rev_title_a: "L'avis de",
@@ -723,6 +735,60 @@ document.addEventListener('DOMContentLoaded', () => {
   const langButtons = document.querySelectorAll('.lang-btn');
   const waLinks = document.querySelectorAll('.wa-link');
   const waEclipseLinks = document.querySelectorAll('.wa-eclipse-link');
+
+  const eclipseIntro = document.getElementById('eclipseIntro');
+  const skipEclipseIntro = document.getElementById('skipEclipseIntro');
+  const replayEclipseIntro = document.getElementById('replayEclipseIntro');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let introRevealTimer = 0;
+  let introHideTimer = 0;
+
+  const finishEclipseIntro = (immediate = false) => {
+    if (!eclipseIntro) return;
+    clearTimeout(introRevealTimer);
+    clearTimeout(introHideTimer);
+    document.documentElement.classList.remove('has-eclipse-intro');
+
+    if (immediate) {
+      eclipseIntro.classList.remove('is-playing', 'is-leaving');
+      eclipseIntro.classList.add('is-done');
+      return;
+    }
+
+    eclipseIntro.classList.add('is-leaving');
+    introHideTimer = setTimeout(() => {
+      eclipseIntro.classList.remove('is-playing', 'is-leaving');
+      eclipseIntro.classList.add('is-done');
+    }, 850);
+  };
+
+  const playEclipseIntro = () => {
+    if (!eclipseIntro || prefersReducedMotion) return;
+    clearTimeout(introRevealTimer);
+    clearTimeout(introHideTimer);
+    eclipseIntro.classList.remove('is-leaving', 'is-done', 'is-playing');
+    void eclipseIntro.offsetWidth;
+    document.documentElement.classList.add('has-eclipse-intro');
+    eclipseIntro.classList.add('is-playing');
+    introRevealTimer = setTimeout(() => finishEclipseIntro(false), 2350);
+  };
+
+  if (eclipseIntro) {
+    if (document.documentElement.classList.contains('has-eclipse-intro')) {
+      eclipseIntro.classList.add('is-playing');
+      introRevealTimer = setTimeout(() => finishEclipseIntro(false), 2350);
+    } else {
+      eclipseIntro.classList.add('is-done');
+    }
+  }
+
+  if (skipEclipseIntro) {
+    skipEclipseIntro.addEventListener('click', () => finishEclipseIntro(true));
+  }
+
+  if (replayEclipseIntro) {
+    replayEclipseIntro.addEventListener('click', () => playEclipseIntro());
+  }
 
   const reviewsViewport = document.getElementById('reviewsViewport');
   const reviewsTrack = document.getElementById('reviewsTrack');
@@ -1592,6 +1658,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      finishEclipseIntro(true);
       closeLightbox();
       toggleMenu(true);
     } else if (lightbox && lightbox.classList.contains('active')) {
