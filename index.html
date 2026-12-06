@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
   <script defer src="config.js?v=1"></script>
-  <script defer src="main.js?v=16"></script>
+  <script defer src="main.js?v=17"></script>
 
   <script type="application/ld+json">
   {
@@ -104,32 +104,39 @@
   <section class="hero" id="inicio">
     <div class="hero-media" aria-hidden="true"></div>
     <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="hero-content animate-fade">
-      <div class="hero-kicker-row">
-        <span class="hero-subtitle" data-i18n="hero_subtitle">Sancti Petri · Chiclana de la Frontera</span>
+    <div class="hero-shell container animate-fade">
+      <div class="hero-topbar">
+        <span class="hero-subtitle" data-i18n="hero_subtitle">Poblado de Sancti Petri · Cádiz</span>
         <span class="hero-rating-chip" aria-label="4,9 estrellas">
           <span class="hero-rating-star" aria-hidden="true">★</span>
           <span>4,9</span>
           <span class="hero-rating-sep" aria-hidden="true">·</span>
-          <span data-i18n="hero_direct_badge">Alquiler directo</span>
+          <span data-i18n="hero_direct_badge">Trato directo · 0 % comisiones</span>
         </span>
       </div>
-      <h1>
-        <span data-i18n="hero_title_a">Un refugio privado</span>
-        <em data-i18n="hero_title_b">a un paso del mar</em>
-      </h1>
-      <p data-i18n="hero_desc">Casa independiente para hasta 6 personas con piscina privada, jacuzzi exterior climatizado, jardín cerrado y barbacoa en un enclave residencial tranquilo entre pinos.</p>
-      <div class="hero-buttons">
-        <a href="https://wa.me/34659399207?text=Hola,%20me%20interesa%20reservar%20La%20Casita%20del%20Mar.%20%C2%BFMe%20puedes%20dar%20informaci%C3%B3n%20sobre%20fechas%20y%20precios?" class="btn btn-primary btn-hero wa-link" target="_blank" rel="noopener" data-i18n="hero_cta_primary">Consultar disponibilidad</a>
-        <a href="#experiencia" class="btn btn-secondary btn-hero" data-i18n="hero_cta_secondary">Explorar la casa</a>
+
+      <div class="hero-bottom-grid">
+        <div class="hero-content">
+          <h1>
+            <span data-i18n="hero_title_a">Tu casa privada</span>
+            <em data-i18n="hero_title_b">con piscina junto al mar</em>
+          </h1>
+          <p data-i18n="hero_desc">Hasta 6 huéspedes en una parcela solo para vosotros: piscina, jacuzzi climatizado, jardín y barbacoa a un paso de la playa.</p>
+          <div class="hero-buttons">
+            <a href="https://wa.me/34659399207?text=Hola,%20me%20interesa%20reservar%20La%20Casita%20del%20Mar.%20%C2%BFMe%20puedes%20dar%20informaci%C3%B3n%20sobre%20fechas%20y%20precios?" class="btn btn-eclipse btn-hero wa-link" target="_blank" rel="noopener" data-i18n="hero_cta_primary">Consultar fechas</a>
+            <a href="#experiencia" class="btn btn-hero-glass" data-i18n="hero_cta_secondary">Descubrir la casa</a>
+          </div>
+        </div>
+
+        <a href="#eclipse" class="hero-eclipse-callout">
+          <span class="hero-eclipse-orb" aria-hidden="true"></span>
+          <span class="hero-eclipse-copy">
+            <span class="hero-eclipse-kicker" data-i18n="hero_eclipse_kicker">Evento único</span>
+            <strong data-i18n="hero_eclipse_title">Eclipse Solar Total · 2 ago 2027</strong>
+            <span data-i18n="hero_eclipse_sub">100 % visible desde la casa (~3 min 34 s) · Ver detalles →</span>
+          </span>
+        </a>
       </div>
-      <a href="#eclipse" class="hero-eclipse-callout">
-        <span class="hero-eclipse-orb" aria-hidden="true"></span>
-        <span class="hero-eclipse-copy">
-          <strong data-i18n="hero_eclipse_title">Eclipse Solar Total · 2 de agosto de 2027</strong>
-          <span data-i18n="hero_eclipse_sub">Visible al 100 % desde Sancti Petri (~3 min 34 s de totalidad) · Ver detalles →</span>
-        </span>
-      </a>
     </div>
   </section>
 
