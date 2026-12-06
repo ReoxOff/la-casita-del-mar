@@ -737,10 +737,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const waEclipseLinks = document.querySelectorAll('.wa-eclipse-link');
 
   const eclipseOrbitBody = document.getElementById('eclipseOrbitBody');
+  const eclipseOrbitDisc = document.getElementById('eclipseOrbitDisc');
   const eclipseOrbitMoon = document.getElementById('eclipseOrbitMoon');
   const eclipseOrbitCorona = document.getElementById('eclipseOrbitCorona');
+  const eclipseOrbitDiamond = document.getElementById('eclipseOrbitDiamond');
   const eclipseSection = document.getElementById('eclipse');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let orbitSmoothedRatio = null;
 
   const reviewsViewport = document.getElementById('reviewsViewport');
   const reviewsTrack = document.getElementById('reviewsTrack');
@@ -1136,48 +1139,95 @@ document.addEventListener('DOMContentLoaded', () => {
     reviewsViewport.addEventListener('pointercancel', endDrag);
   }
 
-  const renderScrollState = () => {
-    const scrollTop = window.scrollY;
-    header.classList.toggle('scrolled', scrollTop > 40);
-    const ratio = cachedDocHeight > 0 ? Math.min(1, Math.max(0, scrollTop / cachedDocHeight)) : 0;
+  const paintOrbitAtRatio = (ratio) => {
+    if (!eclipseOrbitBody || prefersReducedMotion) return;
 
-    if (scrollProgress) {
-      scrollProgress.style.transform = `scaleX(${ratio})`;
+    const isCompact = cachedViewportWidth <= 640;
+    const margin = isCompact ? 14 : 24;
+    const spanX = Math.max(0, cachedViewportWidth - cachedOrbitBodySize - margin * 2);
+    const x = margin + ratio * spanX;
+    const arcHeight = isCompact ? 14 : 26;
+    const arcLift = Math.sin(Math.PI * ratio);
+    const y = arcHeight - arcLift * arcHeight;
+    eclipseOrbitBody.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+
+    let moonPct = 112;
+    if (ratio <= cachedEclipseRatio) {
+      moonPct = (1 - ratio / cachedEclipseRatio) * 112;
+    } else {
+      moonPct = -((ratio - cachedEclipseRatio) / Math.max(0.01, 1 - cachedEclipseRatio)) * 112;
     }
 
-    if (eclipseOrbitBody && !prefersReducedMotion) {
-      const isCompact = cachedViewportWidth <= 640;
-      const margin = isCompact ? 14 : 24;
-      const spanX = Math.max(0, cachedViewportWidth - cachedOrbitBodySize - margin * 2);
-      const x = margin + ratio * spanX;
-      const arcHeight = isCompact ? 14 : 24;
-      const y = arcHeight - Math.sin(Math.PI * ratio) * arcHeight;
-      eclipseOrbitBody.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    const absMoon = Math.abs(moonPct);
+    const totality = Math.max(0, 1 - absMoon / 16);
 
-      if (eclipseOrbitMoon) {
-        let moonPct;
-        if (ratio <= cachedEclipseRatio) {
-          moonPct = (1 - ratio / cachedEclipseRatio) * 108;
-        } else {
-          moonPct = -((ratio - cachedEclipseRatio) / Math.max(0.01, 1 - cachedEclipseRatio)) * 108;
-        }
-        eclipseOrbitMoon.style.transform = `translate3d(${moonPct.toFixed(2)}%, 0, 0)`;
-
-        if (eclipseOrbitCorona) {
-          const totality = Math.max(0, 1 - Math.abs(moonPct) / 14);
-          eclipseOrbitCorona.style.opacity = totality.toFixed(3);
-          eclipseOrbitCorona.style.transform = `scale(${(0.94 + totality * 0.1).toFixed(3)})`;
-        }
-      }
+    if (eclipseOrbitMoon) {
+      const moonY = -moonPct * 0.22;
+      const moonScale = 1 + totality * 0.018;
+      eclipseOrbitMoon.style.transform = `translate3d(${moonPct.toFixed(2)}%, ${moonY.toFixed(2)}%, 0) scale(${moonScale.toFixed(4)})`;
     }
 
-    scrollRaf = 0;
+    if (eclipseOrbitCorona) {
+      eclipseOrbitCorona.style.opacity = totality.toFixed(3);
+      eclipseOrbitCorona.style.transform = `scale(${(0.94 + totality * 0.08).toFixed(3)}) rotate(${(ratio * 110).toFixed(1)}deg)`;
+    }
+
+    if (eclipseOrbitDisc) {
+      const sx = (0.5 - ratio) * 10;
+      const sy = 5 + arcLift * 3;
+      const sa = 0.3 - totality * 0.14;
+      eclipseOrbitDisc.style.setProperty('--sx', `${sx.toFixed(1)}px`);
+      eclipseOrbitDisc.style.setProperty('--sy', `${sy.toFixed(1)}px`);
+      eclipseOrbitDisc.style.setProperty('--sa', sa.toFixed(3));
+    }
+
+    if (eclipseOrbitDiamond) {
+      const diamondStrength = absMoon > 7 && absMoon < 30
+        ? Math.max(0, 1 - Math.abs(absMoon - 17) / 12)
+        : 0;
+      const isEntering = moonPct > 0;
+      eclipseOrbitDiamond.style.setProperty('--dx', isEntering ? '6%' : '94%');
+      eclipseOrbitDiamond.style.setProperty('--dy', isEntering ? '56%' : '44%');
+      eclipseOrbitDiamond.style.opacity = diamondStrength.toFixed(3);
+      eclipseOrbitDiamond.style.transform = `translate(-50%, -50%) scale(${(0.45 + diamondStrength * 0.75).toFixed(3)})`;
+    }
   };
 
-  window.addEventListener('scroll', () => {
+  const renderScrollState = (immediate = false) => {
+    const scrollTop = window.scrollY;
+    header.classList.toggle('scrolled', scrollTop > 40);
+    const targetRatio = cachedDocHeight > 0 ? Math.min(1, Math.max(0, scrollTop / cachedDocHeight)) : 0;
+
+    if (scrollProgress) {
+      scrollProgress.style.transform = `scaleX(${targetRatio})`;
+    }
+
+    if (orbitSmoothedRatio === null || immediate || prefersReducedMotion) {
+      orbitSmoothedRatio = targetRatio;
+      paintOrbitAtRatio(orbitSmoothedRatio);
+      scrollRaf = 0;
+      return;
+    }
+
+    const diff = targetRatio - orbitSmoothedRatio;
+    if (Math.abs(diff) < 0.00025) {
+      orbitSmoothedRatio = targetRatio;
+      paintOrbitAtRatio(orbitSmoothedRatio);
+      scrollRaf = 0;
+      return;
+    }
+
+    orbitSmoothedRatio += diff * 0.16;
+    paintOrbitAtRatio(orbitSmoothedRatio);
+    scrollRaf = requestAnimationFrame(() => renderScrollState(false));
+  };
+
+  const scheduleScrollRender = () => {
     if (scrollRaf) return;
-    scrollRaf = requestAnimationFrame(renderScrollState);
-  }, { passive: true });
+    scrollRaf = requestAnimationFrame(() => renderScrollState(false));
+  };
+
+  window.addEventListener('scroll', scheduleScrollRender, { passive: true });
 
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
@@ -1185,7 +1235,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resizeTimer = setTimeout(() => {
       updateDocHeight();
       syncReviewsSlider();
-      renderScrollState();
+      renderScrollState(true);
     }, 120);
   }, { passive: true });
 
@@ -1195,19 +1245,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateDocHeight();
   syncReviewsSlider();
-  renderScrollState();
+  renderScrollState(true);
 
   window.addEventListener('load', () => {
     updateDocHeight();
     syncReviewsSlider();
-    renderScrollState();
+    renderScrollState(true);
   }, { once: true });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
     updateDocHeight();
     syncReviewsSlider();
-    renderScrollState();
+    renderScrollState(true);
   });
 
   const applyLanguage = (lang) => {

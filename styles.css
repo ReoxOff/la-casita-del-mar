@@ -999,6 +999,20 @@ h1 em, h2 em {
   color: rgba(255, 255, 255, 0.92);
 }
 
+.eclipse-section::before,
+.eclipse-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 184, 48, 0.48) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.eclipse-section::before { top: 0; }
+.eclipse-section::after { bottom: 0; }
+
 .eclipse-grid {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -1010,7 +1024,8 @@ h1 em, h2 em {
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid rgba(255, 184, 48, 0.34);
+  border: 1px solid rgba(255, 184, 48, 0.36);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
   background-color: #000000;
 }
 
@@ -1020,6 +1035,11 @@ h1 em, h2 em {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  transition: transform 0.75s var(--ease-expo);
+}
+
+.eclipse-visual:hover img {
+  transform: scale(1.03);
 }
 
 .eclipse-badge {
@@ -1034,8 +1054,8 @@ h1 em, h2 em {
   max-width: calc(100% - 36px);
   padding: 9px 16px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.86);
-  border: 1px solid rgba(255, 184, 48, 0.42);
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid rgba(255, 184, 48, 0.44);
   font-size: 0.84rem;
   font-weight: 500;
   color: #FFF4D6;
@@ -1087,8 +1107,14 @@ h1 em, h2 em {
 .eclipse-stat {
   padding: 16px 14px;
   border-radius: var(--radius-md);
-  background-color: #090C10;
+  background-color: #080A0D;
   border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.35s var(--ease-expo), border-color 0.25s ease;
+}
+
+.eclipse-stat:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 184, 48, 0.48);
 }
 
 .eclipse-stat-value {
@@ -1139,7 +1165,7 @@ h1 em, h2 em {
   top: 86px;
   left: 0;
   width: 100%;
-  height: 70px;
+  height: 74px;
   pointer-events: none;
   z-index: 950;
 }
@@ -1148,8 +1174,8 @@ h1 em, h2 em {
   position: absolute;
   top: 0;
   left: 0;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   transform: translate3d(24px, 24px, 0);
   will-change: transform;
@@ -1157,13 +1183,29 @@ h1 em, h2 em {
 
 .orbit-corona {
   position: absolute;
-  inset: -2px;
+  inset: -4px;
   border-radius: 50%;
-  border: 2px solid #FFE49E;
-  box-shadow: 0 0 8px rgba(255, 184, 48, 0.55);
+  border: 1.5px solid #FFE8AD;
+  box-shadow:
+    0 0 0 1px rgba(255, 184, 48, 0.55),
+    0 0 10px rgba(255, 184, 48, 0.5);
   opacity: 0;
   transform: scale(0.92);
   will-change: opacity, transform;
+}
+
+.orbit-corona::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 232, 173, 0.35) 0deg 3deg,
+    transparent 3deg 24deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 58%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(circle, transparent 58%, #000 68%, transparent 100%);
 }
 
 .orbit-disc {
@@ -1175,25 +1217,64 @@ h1 em, h2 em {
   overflow: hidden;
   background-color: #000000;
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.45),
-    0 4px 12px rgba(0, 0, 0, 0.24);
+    0 0 0 1px rgba(0, 0, 0, 0.58),
+    var(--sx, -4px) var(--sy, 6px) 14px rgba(0, 0, 0, var(--sa, 0.28)),
+    0 2px 5px rgba(0, 0, 0, 0.22);
 }
 
 .orbit-sun {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 34%, #FFF6D0 0%, #FFB830 58%, #E68A15 100%);
+  background: radial-gradient(circle at 38% 36%, #FFFCE8 0%, #FFE07A 36%, #FFB830 74%, #D9770E 100%);
+  box-shadow: inset 0 0 5px rgba(120, 48, 0, 0.32);
 }
 
 .orbit-moon {
   position: absolute;
   inset: -1px;
   border-radius: 50%;
-  background-color: #000000;
-  box-shadow: inset 0 0 0 1px rgba(255, 200, 92, 0.28);
-  transform: translate3d(108%, 0, 0);
+  background: radial-gradient(circle at 34% 34%, #0B0D11 0%, #000000 68%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 210, 118, 0.32),
+    0 0 6px 1px rgba(0, 0, 0, 0.72);
+  transform: translate3d(112%, -24%, 0);
   will-change: transform;
+}
+
+.orbit-diamond {
+  position: absolute;
+  left: var(--dx, 6%);
+  top: var(--dy, 56%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, #FFE59E 42%, transparent 74%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.45);
+  will-change: opacity, transform, left, top;
+  pointer-events: none;
+}
+
+.orbit-diamond::before,
+.orbit-diamond::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(18deg);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 252, 238, 0.95) 50%, transparent 100%);
+  border-radius: 999px;
+}
+
+.orbit-diamond::before {
+  width: 26px;
+  height: 1.5px;
+}
+
+.orbit-diamond::after {
+  width: 1.5px;
+  height: 26px;
 }
 
 .reviews-section {
