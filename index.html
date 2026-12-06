@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=22">
   <script defer src="config.js?v=1"></script>
-  <script defer src="main.js?v=21"></script>
+  <script defer src="main.js?v=22"></script>
 
   <script type="application/ld+json">
   {
@@ -104,7 +104,58 @@
   <div class="eclipse-orbit-body" id="eclipseOrbitBody">
     <span class="orbit-corona" id="eclipseOrbitCorona"></span>
     <span class="orbit-disc" id="eclipseOrbitDisc">
-      <span class="orbit-sun"></span>
+      <span class="orbit-sun" id="eclipseOrbitSun">
+        <svg class="orbit-sun-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <clipPath id="sunDiscClip">
+              <circle cx="50" cy="50" r="50" />
+            </clipPath>
+            <radialGradient id="sunPhotosphereBase" cx="42%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#FFE680" />
+              <stop offset="32%" stop-color="#FF9B1A" />
+              <stop offset="68%" stop-color="#DE4300" />
+              <stop offset="92%" stop-color="#961A00" />
+              <stop offset="100%" stop-color="#6B0E00" />
+            </radialGradient>
+            <radialGradient id="sunLimbFinish" cx="38%" cy="36%" r="58%">
+              <stop offset="0%" stop-color="#FFF7C8" stop-opacity="0.16" />
+              <stop offset="56%" stop-color="#FF6A00" stop-opacity="0" />
+              <stop offset="86%" stop-color="#5C0A00" stop-opacity="0.46" />
+              <stop offset="100%" stop-color="#330400" stop-opacity="0.72" />
+            </radialGradient>
+            <filter id="sunPlasmaGranules" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.19" numOctaves="5" seed="14" result="turb" />
+              <feColorMatrix type="matrix" in="turb" result="gray" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" />
+              <feComponentTransfer in="gray" result="plasma">
+                <feFuncR type="table" tableValues="0.22 0.46 0.84 1.00 1.00 1.00" />
+                <feFuncG type="table" tableValues="0.02 0.08 0.25 0.54 0.84 0.96" />
+                <feFuncB type="table" tableValues="0.00 0.00 0.01 0.06 0.22 0.58" />
+              </feComponentTransfer>
+            </filter>
+            <radialGradient id="sunConvectionCloud" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF5B8" stop-opacity="0.72" />
+              <stop offset="48%" stop-color="#FFB833" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#FF6A00" stop-opacity="0" />
+            </radialGradient>
+            <filter id="sunFilamentWarp" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="5" result="filNoise" />
+              <feDisplacementMap in="SourceGraphic" in2="filNoise" scale="9" xChannelSelector="R" yChannelSelector="G" result="filDisplaced" />
+              <feGaussianBlur in="filDisplaced" stdDeviation="2.4" />
+            </filter>
+          </defs>
+          <g clip-path="url(#sunDiscClip)">
+            <circle cx="50" cy="50" r="50" fill="url(#sunPhotosphereBase)" />
+            <rect x="0" y="0" width="100" height="100" filter="url(#sunPlasmaGranules)" opacity="0.76" style="mix-blend-mode: hard-light;" />
+            <g filter="url(#sunFilamentWarp)">
+              <circle cx="33" cy="60" r="14" fill="url(#sunConvectionCloud)" />
+              <circle cx="67" cy="34" r="12" fill="url(#sunConvectionCloud)" opacity="0.88" />
+              <path d="M24 58 Q38 48 56 56" fill="none" stroke="#FFD666" stroke-width="2.4" stroke-linecap="round" opacity="0.46" />
+              <path d="M52 34 Q66 40 77 52" fill="none" stroke="#FFAE38" stroke-width="2.2" stroke-linecap="round" opacity="0.42" />
+            </g>
+            <circle cx="50" cy="50" r="50" fill="url(#sunLimbFinish)" />
+          </g>
+        </svg>
+      </span>
       <span class="orbit-moon" id="eclipseOrbitMoon"></span>
     </span>
     <span class="orbit-diamond" id="eclipseOrbitDiamond"></span>

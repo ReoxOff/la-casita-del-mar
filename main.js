@@ -738,6 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const eclipseOrbitBody = document.getElementById('eclipseOrbitBody');
   const eclipseOrbitDisc = document.getElementById('eclipseOrbitDisc');
+  const eclipseOrbitSun = document.getElementById('eclipseOrbitSun');
   const eclipseOrbitMoon = document.getElementById('eclipseOrbitMoon');
   const eclipseOrbitCorona = document.getElementById('eclipseOrbitCorona');
   const eclipseOrbitDiamond = document.getElementById('eclipseOrbitDiamond');
@@ -992,7 +993,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cachedDocHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     cachedViewportWidth = window.innerWidth;
     if (eclipseOrbitBody) {
-      cachedOrbitBodySize = eclipseOrbitBody.offsetWidth || (cachedViewportWidth <= 640 ? 34 : 44);
+      cachedOrbitBodySize = eclipseOrbitBody.offsetWidth || (cachedViewportWidth <= 640 ? 36 : 48);
     }
     if (eclipseSection && cachedDocHeight > 0) {
       const targetY = eclipseSection.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.28;
@@ -1161,6 +1162,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const absMoon = Math.abs(moonPct);
     const totality = Math.max(0, 1 - absMoon / 16);
 
+    const sunSpin = (ratio * 42).toFixed(1);
+
+    if (eclipseOrbitSun) {
+      eclipseOrbitSun.style.transform = `rotate(${sunSpin}deg)`;
+    }
+
     if (eclipseOrbitMoon) {
       const moonY = -moonPct * 0.22;
       const moonScale = 1 + totality * 0.018;
@@ -1175,7 +1182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (eclipseOrbitDisc) {
       const sx = (0.5 - ratio) * 10;
       const sy = 5 + arcLift * 3;
-      const sa = 0.3 - totality * 0.14;
+      const sa = 0.28 - totality * 0.14;
       eclipseOrbitDisc.style.setProperty('--sx', `${sx.toFixed(1)}px`);
       eclipseOrbitDisc.style.setProperty('--sy', `${sy.toFixed(1)}px`);
       eclipseOrbitDisc.style.setProperty('--sa', sa.toFixed(3));
